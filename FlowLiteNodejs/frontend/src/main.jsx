@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider, redirect } from 'react-router-dom'
+import { createHashRouter, RouterProvider, redirect } from 'react-router-dom'
 import './index.css'
 
 // Pages
@@ -32,7 +32,7 @@ import ChangeLog from './pages/Documentation/ChangeLog.jsx'
 // Error page
 import ErrorPage from './pages/ErrorPage.jsx'
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     index: true,
     loader: () => redirect('/workspace/all'),
@@ -140,10 +140,7 @@ const router = createBrowserRouter([
     element: <View />,
     errorElement: <ErrorPage />
   }
-], {
-  // If you upload to subfolder in your server uncomment this line and edit basename
-  // basename: "/flowlite"
-  })
+])
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
