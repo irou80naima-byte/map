@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LuCommand, LuEye, LuEyeOff } from 'react-icons/lu';
+import { SiApple, SiGoogle } from 'react-icons/si';
 import { useAuth } from '../context/AuthContext';
+import './AuthPage.css';
 
 const AuthPage = ({ mode = 'login' }) => {
   const isRegister = mode === 'register';
@@ -15,7 +17,7 @@ const AuthPage = ({ mode = 'login' }) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  if (loading) return <div className="grid min-h-svh place-items-center text-sm text-gray-500">Loading…</div>;
+  if (loading) return <div className="auth-loading">Loading…</div>;
   if (user) return <Navigate to="/workspace/all" replace />;
 
   const submit = async (event) => {
@@ -34,53 +36,70 @@ const AuthPage = ({ mode = 'login' }) => {
   };
 
   return (
-    <main className="grid min-h-svh w-full bg-white lg:grid-cols-10">
-      <section className="col-span-4 flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
-          <form onSubmit={submit} className="flex flex-col gap-6">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <LuCommand className="mb-2 h-6 w-6" aria-hidden="true" />
-              <h1 className="text-2xl font-semibold sm:text-3xl">{isRegister ? 'Create your account' : 'Welcome back'}</h1>
-              <p className="text-sm text-gray-500 sm:text-base">{isRegister ? 'Sign up to start creating your flows' : 'Sign in to your account to continue'}</p>
+    <main className="auth-page">
+      <section className="auth-form-panel">
+        <div className="auth-form-wrap">
+          <form className="auth-form" onSubmit={submit}>
+            <div className="auth-heading">
+              <LuCommand className="auth-command-icon" aria-hidden="true" />
+              <h1>{isRegister ? 'Create your account' : 'Welcome back'}</h1>
+              <p>{isRegister ? 'Sign up to start creating your flows' : 'Sign in to your account to continue'}</p>
             </div>
 
-            {error && <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
+            {error && <div role="alert" className="auth-error">{error}</div>}
 
             {isRegister && (
-              <label className="grid gap-2 text-sm font-medium">Name
-                <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required minLength={2} maxLength={80} className="h-11 rounded-md border border-gray-300 px-3 font-normal outline-none focus:border-gray-800 focus:ring-2 focus:ring-gray-200" placeholder="Your name" />
-              </label>
+              <div className="auth-field">
+                <label htmlFor="auth-name">Name</label>
+                <input id="auth-name" name="name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required minLength={2} maxLength={80} placeholder="Your name" />
+              </div>
             )}
 
-            <label className="grid gap-2 text-sm font-medium">Email
-              <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="email" spellCheck="false" required maxLength={254} className="h-11 rounded-md border border-gray-300 px-3 font-normal outline-none focus:border-gray-800 focus:ring-2 focus:ring-gray-200" placeholder="name@example.com" />
-            </label>
+            <div className="auth-field">
+              <label htmlFor="auth-email">Email</label>
+              <input id="auth-email" name="email" value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="email" spellCheck="false" required maxLength={254} placeholder="m@example.com" />
+            </div>
 
-            <label className="grid gap-2 text-sm font-medium">Password
-              <span className="relative block">
-                <input value={password} onChange={(event) => setPassword(event.target.value)} type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={isRegister ? 12 : 1} maxLength={256} className="h-11 w-full rounded-md border border-gray-300 px-3 pr-11 font-normal outline-none focus:border-gray-800 focus:ring-2 focus:ring-gray-200" placeholder={isRegister ? 'At least 12 characters' : 'Your password'} />
-                <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-gray-500 hover:text-gray-900">{showPassword ? <LuEyeOff /> : <LuEye />}</button>
-              </span>
-            </label>
+            <div className="auth-field">
+              <div className="auth-label-row">
+                <label htmlFor="auth-password">Password</label>
+                {!isRegister && <a className="auth-forgot" href="#" onClick={(event) => event.preventDefault()}>Forgot your password?</a>}
+              </div>
+              <div className="auth-password-wrap">
+                <input id="auth-password" name="password" value={password} onChange={(event) => setPassword(event.target.value)} type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={isRegister ? 12 : 1} maxLength={256} placeholder={isRegister ? 'At least 12 characters' : '••••••••'} />
+                <button className="auth-eye" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <LuEyeOff /> : <LuEye />}</button>
+              </div>
+            </div>
 
-            <button disabled={busy} type="submit" className="h-11 rounded-md bg-gray-900 px-4 font-medium text-white transition hover:bg-gray-700 disabled:cursor-wait disabled:opacity-60">
-              {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Login'}
-            </button>
+            <button className="auth-submit" disabled={busy} type="submit">{busy ? 'Please wait…' : isRegister ? 'Create account' : 'Login'}</button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-600">
+          {!isRegister && (
+            <>
+              <div className="auth-separator"><span>Or authorize with</span></div>
+              <div className="auth-social-row">
+                <button type="button" className="auth-social" aria-label="Apple"><SiApple /><span>Apple</span></button>
+                <button type="button" className="auth-social" aria-label="Google"><SiGoogle /><span>Google</span></button>
+              </div>
+            </>
+          )}
+
+          <p className="auth-switch">
             {isRegister ? 'Already have an account? ' : 'Don’t have an account? '}
-            <Link className="font-medium text-gray-900 underline underline-offset-4" to={isRegister ? '/login' : '/register'}>{isRegister ? 'Sign in' : 'Sign up'}</Link>
+            <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Sign in' : 'Sign up'}</Link>
           </p>
         </div>
       </section>
 
-      <aside className="relative col-span-6 hidden overflow-hidden bg-gray-900 lg:block">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/screenshot.png')" }} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
-        <div className="relative z-10 flex h-full flex-col justify-end p-10 text-white">
-          <blockquote className="max-w-xl text-2xl font-medium leading-snug">“It’s so wonderful to see your ideas take shape.”</blockquote>
-          <p className="mt-3 text-sm text-white/80">FlowLite · Create and share user flows</p>
+      <aside className="auth-art" aria-label="FlowLite welcome image">
+        <div className="auth-art-image" />
+        <div className="auth-art-scrim" />
+        <div className="auth-testimonial">
+          <blockquote>“It’s so wonderful to see you all!”</blockquote>
+          <div className="auth-founder">
+            <img src="https://github.com/ri0n-dev.png" alt="" />
+            <div><strong>Rion</strong><span>Founder</span></div>
+          </div>
         </div>
       </aside>
     </main>
