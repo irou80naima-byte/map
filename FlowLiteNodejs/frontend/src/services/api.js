@@ -1,12 +1,9 @@
-import axios from "axios"
-const apiUrl = import.meta.env.VITE_API_URL
-
+import axios from 'axios';
 
 const api = axios.create({
-  baseURL: apiUrl,
-  headers: { 
-    'Content-Type': 'application/json', 
-  }, 
-})
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  withCredentials: true,
+  headers: { 'Content-Type': 'application/json' },
+});
 
-export default api
+export default api;
