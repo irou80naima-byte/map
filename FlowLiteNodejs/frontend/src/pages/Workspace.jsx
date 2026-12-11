@@ -1,8 +1,7 @@
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import useFlows from '../hooks/useFlows';
 import Menu from '../components/workspace/Menu';
 import useGroups from '../hooks/useGroups';
-import { PiDatabase } from 'react-icons/pi';
 import { FiGitMerge } from 'react-icons/fi';
 import { CgFileDocument } from 'react-icons/cg';
 import { LuLogOut } from 'react-icons/lu';
@@ -12,9 +11,7 @@ const Workspace = () => {
   const { flows, addFlow, deleteFlow, updateFlow, clearGroupInFlows } = useFlows();
   const { groups, addGroup, changeColor, deleteGroup, error: groupsError } = useGroups();
   const { user, signOut } = useAuth();
-  const location = useLocation();
   const navigate = useNavigate();
-  const isDocumentationPage = location.pathname.includes('documentation');
 
   const handleSignOut = async () => {
     await signOut();
@@ -24,7 +21,6 @@ const Workspace = () => {
   return (
     <div className="flex min-h-svh w-full bg-white">
       {groupsError?.message && <div className="absolute bottom-6 right-6 z-20 rounded-md border border-red-400 bg-red-100 px-6 py-2 text-sm font-medium shadow-lg">{groupsError.message}</div>}
-      {!isDocumentationPage && <div className="fixed right-6 top-6 z-10 flex items-center gap-2 rounded border border-gray-300 bg-gray-50 p-3 text-xs"><PiDatabase /> Please note that this version uses <strong>Node.js</strong> as a backend.</div>}
 
       <div className="fixed inset-y-0 left-0 w-60 border-r bg-gray-50">
         <nav className="flex h-full min-h-0 flex-col overflow-y-auto">
