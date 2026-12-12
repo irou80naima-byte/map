@@ -1,47 +1,92 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import useFlows from '../hooks/useFlows';
-import Menu from '../components/workspace/Menu';
-import useGroups from '../hooks/useGroups';
+import { useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { FiGitMerge } from 'react-icons/fi';
-import { CgFileDocument } from 'react-icons/cg';
+import { CgFileDocument, CgMenuLeft } from 'react-icons/cg';
 import { LuLogOut } from 'react-icons/lu';
+import useFlows from '../hooks/useFlows';
+import useGroups from '../hooks/useGroups';
+import Menu from '../components/workspace/Menu';
 import { useAuth } from '../context/AuthContext';
 
 const Workspace = () => {
   const { flows, addFlow, deleteFlow, updateFlow, clearGroupInFlows } = useFlows();
-  const { groups, addGroup, changeColor, deleteGroup, error: groupsError } = useGroups();
+  const { groups, addGroup, changeColor, deleteGroup, renameGroup, error: groupsError } = useGroups();
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
     navigate('/login', { replace: true });
   };
 
+  const pageTitle = location.pathname.includes('/documentation')
+    ? 'Documentation'
+    : location.pathname.includes('/workspace/group/')
+      ? 'Workspace'
+      : 'Dashboard';
+  const accountLabel = user?.name || user?.email || 'Account';
+  const accountInitial = accountLabel.charAt(0).toUpperCase();
+
   return (
-    <div className="flex min-h-svh w-full bg-white">
-      {groupsError?.message && <div className="absolute bottom-6 right-6 z-20 rounded-md border border-red-400 bg-red-100 px-6 py-2 text-sm font-medium shadow-lg">{groupsError.message}</div>}
+    <div className='min-h-screen bg-white text-gray-900'>
+      {groupsError?.message && (
+        <div role='status' className='fixed bottom-5 right-5 z-50 max-w-sm rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-lg'>
+          {groupsError.message}
+        </div>
+      )}
 
-      <div className="fixed inset-y-0 left-0 w-60 border-r bg-gray-50">
-        <nav className="flex h-full min-h-0 flex-col overflow-y-auto">
-          <div className="p-6 pb-2"><NavLink to="/landing"><div className="flex items-center gap-2"><FiGitMerge /><span className="font-bold">FlowLite</span></div></NavLink></div>
+      <aside className='fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-gray-200 bg-[#fafafa]'>
+        <div className='flex h-16 shrink-0 items-center px-4'>
+          <NavLink to='/workspace/all' className='flex items-center gap-2 text-gray-900'>
+            <FiGitMerge className='text-lg' />
+            <span className='font-bold'>FlowLite</span>
+          </NavLink>
+        </div>
+
+        <div className='min-h-0 flex-1 overflow-y-auto'>
           <Menu groups={groups} addGroup={addGroup} changeColor={changeColor} deleteGroup={deleteGroup} clearGroupInFlows={clearGroupInFlows} />
-          <div className="mt-auto px-6">
-            <NavLink className="flex items-center gap-2 rounded-md px-2 py-1 text-sm font-semibold hover:bg-gray-100 [&.active]:bg-gray-100" to="documentation"><CgFileDocument /> Documentation</NavLink>
-          </div>
-          <div className="p-6">
-            <div className="rounded-xl border bg-white p-4"><div className="space-y-1.5"><div className="text-sm font-semibold tracking-tight">Support</div><div className="text-xs">We are here to help. Email us at <strong>hello@uiroom.pro</strong> if you need any help.</div></div></div>
-          </div>
-        </nav>
-      </div>
+        </div>
 
-      <main className="min-h-svh flex-1 pl-60">
-        <div className="mx-auto flex h-full max-w-7xl flex-col justify-between p-12">
-          <div className="mb-6 flex items-center justify-end gap-3 text-xs text-gray-600">
-            <span>{user?.name || user?.email}</span>
-            <button onClick={handleSignOut} className="inline-flex items-center gap-1 rounded border border-gray-300 bg-white px-3 py-1.5 font-medium hover:bg-gray-100"><LuLogOut /> Sign out</button>
+        <div className='shrink-0 px-2 pb-2'>
+          <NavLink to='/workspace/documentation' className='flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100 [&.active]:bg-gray-100'>
+            <CgFileDocument className='text-base' /> Documentation
+          </NavLink>
+
+          <div className='relative mt-1'>
+            {accountMenuOpen && (
+              <div className='absolute bottom-full left-0 right-0 mb-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg'>
+                <div className='flex items-center gap-3 p-3'>
+                  <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-medium text-gray-700'>{accountInitial}</div>
+                  <div className='min-w-0'>
+                    <div className='truncate text-sm font-semibold'>{accountLabel}</div>
+                    {user?.email && <div className='truncate text-xs text-gray-500'>{user.email}</div>}
+                  </div>
+                </div>
+                <div className='border-t border-gray-100 p-1'>
+                  <button type='button' onClick={handleSignOut} className='flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-gray-700 transition hover:bg-gray-100'>
+                    <LuLogOut /> Log out
+                  </button>
+                </div>
+              </div>
+            )}
+            <button type='button' onClick={() => setAccountMenuOpen((open) => !open)} aria-expanded={accountMenuOpen} className='flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left transition hover:bg-gray-100'>
+              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-medium text-gray-700'>{accountInitial}</span>
+              <span className='min-w-0 flex-1 truncate text-sm font-medium'>{accountLabel}</span>
+              <span aria-hidden='true' className='text-gray-500'>{accountMenuOpen ? '⌃' : '⌄'}</span>
+            </button>
           </div>
-          <Outlet context={{ flows, addFlow, deleteFlow, groups, updateFlow }} />
+        </div>
+      </aside>
+
+      <main className='min-h-screen pl-64'>
+        <header className='sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-gray-200 bg-white px-6'>
+          <CgMenuLeft className='text-lg text-gray-700' />
+          <span className='text-sm font-medium text-gray-900'>{pageTitle}</span>
+        </header>
+        <div className='px-6 py-6'>
+          <Outlet context={{ flows, addFlow, deleteFlow, groups, updateFlow, renameGroup, deleteGroup, clearGroupInFlows }} />
         </div>
       </main>
     </div>
