@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_TASKS, addTask, filterTasks, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic.js';
+import { DEFAULT_TASKS, addTask, filterTasks, removeLegacyDemoTasks, removeTask, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic.js';
+
+test('new task boards start without seeded demo tasks', () => {
+  assert.deepEqual(DEFAULT_TASKS, []);
+});
+
+test('legacy demo tasks are stripped while user-created tasks are retained', () => {
+  const tasks = [
+    { id: 'reply-email', title: 'Reply to emails' },
+    { id: 'custom-1', title: 'A task created by the user' },
+  ];
+  assert.deepEqual(removeLegacyDemoTasks(tasks), [{ id: 'custom-1', title: 'A task created by the user' }]);
+});
 
 test('filters tasks by the four board tabs', () => {
   const tasks = [
@@ -15,27 +27,35 @@ test('filters tasks by the four board tabs', () => {
 });
 
 test('checkbox toggles a task between done and to-do', () => {
-  const completed = toggleTaskCompletion(DEFAULT_TASKS, 'reply-email');
+  const tasks = [{ id: 'a', status: 'todo' }];
+  const completed = toggleTaskCompletion(tasks, 'a');
   assert.equal(completed[0].status, 'done');
-  const reopened = toggleTaskCompletion(completed, 'reply-email');
-  assert.equal(reopened[0].status, 'todo');
+  assert.equal(toggleTaskCompletion(completed, 'a')[0].status, 'todo');
 });
 
 test('status menu can move tasks into and out of in-progress', () => {
-  const started = setTaskStatus(DEFAULT_TASKS, 'review-report', 'in-progress');
-  assert.equal(started[3].status, 'in-progress');
-  assert.equal(setTaskStatus(started, 'review-report', 'unknown'), started);
+  const tasks = [{ id: 'a', status: 'todo' }];
+  const started = setTaskStatus(tasks, 'a', 'in-progress');
+  assert.equal(started[0].status, 'in-progress');
+  assert.equal(setTaskStatus(started, 'a', 'unknown'), started);
 });
 
 test('flag control toggles priority without mutating input', () => {
-  const before = DEFAULT_TASKS[0].flagged;
-  const flagged = toggleTaskFlag(DEFAULT_TASKS, 'reply-email');
-  assert.equal(flagged[0].flagged, !before);
-  assert.equal(DEFAULT_TASKS[0].flagged, before);
+  const tasks = [{ id: 'a', flagged: false }];
+  const flagged = toggleTaskFlag(tasks, 'a');
+  assert.equal(flagged[0].flagged, true);
+  assert.equal(tasks[0].flagged, false);
 });
 
 test('adding trims task names and rejects empty entries', () => {
   const added = addTask([], '  Call the team  ', { id: 'new-task', time: '4:00 PM' });
   assert.deepEqual(added[0], { id: 'new-task', title: 'Call the team', time: '4:00 PM', status: 'todo', flagged: false });
   assert.equal(addTask(added, '   '), added);
+});
+
+test('delete action removes only the selected task', () => {
+  const tasks = [{ id: 'a', title: 'Keep' }, { id: 'b', title: 'Delete' }];
+  assert.deepEqual(removeTask(tasks, 'b'), [{ id: 'a', title: 'Keep' }]);
+  assert.deepEqual(tasks.map((task) => task.id), ['a', 'b']);
+  assert.deepEqual(removeTask(tasks, 'unknown'), tasks);
 });

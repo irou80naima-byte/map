@@ -1,12 +1,18 @@
-export const DEFAULT_TASKS = [
-  { id: 'reply-email', title: 'Reply to emails', time: '9:00 AM', status: 'todo', flagged: false },
-  { id: 'prepare-presentation', title: 'Prepare presentation', time: '11:30 AM', status: 'todo', flagged: false },
-  { id: 'team-standup', title: 'Team stand-up', time: '1:00 PM', status: 'todo', flagged: false },
-  { id: 'review-report', title: 'Review report', time: '3:30 PM', status: 'todo', flagged: false },
-  { id: 'workout', title: 'Workout', time: '7:00 AM', status: 'done', flagged: true },
-];
+export const DEFAULT_TASKS = [];
+
+const LEGACY_DEMO_TASK_IDS = new Set([
+  'reply-email',
+  'prepare-presentation',
+  'team-standup',
+  'review-report',
+  'workout',
+]);
 
 export const TASK_STATUSES = ['todo', 'in-progress', 'done'];
+
+export function removeLegacyDemoTasks(tasks) {
+  return tasks.filter((task) => !LEGACY_DEMO_TASK_IDS.has(task.id));
+}
 
 export function filterTasks(tasks, filter = 'all') {
   if (filter === 'all') return tasks;
@@ -35,4 +41,8 @@ export function addTask(tasks, title, options = {}) {
   const id = options.id || `task-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const time = options.time || new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   return [...tasks, { id, title: cleanTitle, time, status: 'todo', flagged: false }];
+}
+
+export function removeTask(tasks, taskId) {
+  return tasks.filter((task) => task.id !== taskId);
 }

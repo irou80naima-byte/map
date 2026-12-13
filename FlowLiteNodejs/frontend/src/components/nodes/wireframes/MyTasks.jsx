@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Handle, Position, useReactFlow } from '@xyflow/react';
-import { addTask, DEFAULT_TASKS, filterTasks, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic';
+import { addTask, DEFAULT_TASKS, filterTasks, removeLegacyDemoTasks, removeTask, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic';
 import './MyTasks.css';
 
 const FILTERS = [
@@ -11,6 +11,7 @@ const FILTERS = [
 ];
 
 const stopFlow = (event) => event.stopPropagation();
+const formatToday = () => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date());
 
 const MyTasks = ({ id, data = {}, selected }) => {
   const { updateNodeData } = useReactFlow();
@@ -20,18 +21,24 @@ const MyTasks = ({ id, data = {}, selected }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [statusMenuId, setStatusMenuId] = useState(null);
   const preview = Boolean(data.preview);
-  const tasks = Array.isArray(data.tasks) ? data.tasks : DEFAULT_TASKS;
+  const storedTasks = Array.isArray(data.tasks) ? data.tasks : DEFAULT_TASKS;
+  const tasks = removeLegacyDemoTasks(storedTasks);
+  const today = formatToday();
+
+  useEffect(() => {
+    if (!preview && id && Array.isArray(data.tasks) && tasks.length !== data.tasks.length) {
+      updateNodeData(id, { tasks });
+    }
+  }, [data.tasks, id, preview, tasks, updateNodeData]);
 
   if (preview) {
     return (
       <div className='mytasks-preview' aria-label='My Tasks node preview'>
         <div className='mytasks-preview-top'><span>☰</span><span>•••</span></div>
         <strong>My Tasks</strong>
-        <div className='mytasks-preview-date'>May 20, 2024</div>
+        <div className='mytasks-preview-date'>{today}</div>
         <div className='mytasks-preview-tabs'><b>All</b><span>To Do</span><span>Done</span></div>
-        {DEFAULT_TASKS.slice(0, 3).map((task) => (
-          <div className='mytasks-preview-row' key={task.id}><i />{task.title}</div>
-        ))}
+        <div className='mytasks-preview-empty'>No tasks yet</div>
       </div>
     );
   }
@@ -53,6 +60,11 @@ const MyTasks = ({ id, data = {}, selected }) => {
   const clearCompleted = () => {
     saveTasks(tasks.filter((task) => task.status !== 'done'));
     setMenuOpen(false);
+  };
+
+  const deleteTask = (taskId) => {
+    saveTasks(removeTask(tasks, taskId));
+    setStatusMenuId(null);
   };
 
   return (
@@ -77,7 +89,7 @@ const MyTasks = ({ id, data = {}, selected }) => {
           </div>
         </div>
         <h2>My Tasks</h2>
-        <p className='mytasks-date'>May 20, 2024</p>
+        <p className='mytasks-date'>{today}</p>
         {summaryOpen && (
           <div className='mytasks-summary' role='status'>
             <strong>{doneCount} of {tasks.length} completed</strong>
@@ -107,19 +119,21 @@ const MyTasks = ({ id, data = {}, selected }) => {
                 <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 21V4.5c4.8-3.2 9.2 3.1 14 0v13c-4.8 3.1-9.2-3.2-14 0' /></svg>
               </button>
               <div className='mytasks-status-wrap'>
-                <button type='button' className='mytasks-status-button nodrag nopan' aria-label={`Change status for ${task.title}`} aria-expanded={statusMenuId === task.id} onPointerDown={stopFlow} onClick={() => setStatusMenuId(statusMenuId === task.id ? null : task.id)}>⋯</button>
+                <button type='button' className='mytasks-status-button nodrag nopan' aria-label={`Options for ${task.title}`} aria-expanded={statusMenuId === task.id} onPointerDown={stopFlow} onClick={() => setStatusMenuId(statusMenuId === task.id ? null : task.id)}>⋯</button>
                 {statusMenuId === task.id && (
                   <div className='mytasks-status-popover nodrag nopan' onPointerDown={stopFlow}>
                     {FILTERS.slice(1).map((status) => {
                       const value = status.id === 'to-do' ? 'todo' : status.id;
                       return <button type='button' key={status.id} onClick={() => { saveTasks(setTaskStatus(tasks, task.id, value)); setStatusMenuId(null); }}>{status.label}</button>;
                     })}
+                    <div className='mytasks-popover-divider' />
+                    <button type='button' className='is-destructive' onClick={() => deleteTask(task.id)}>Delete task</button>
                   </div>
                 )}
               </div>
             </div>
           </article>
-        )) : <div className='mytasks-empty'>No tasks in this view.</div>}
+        )) : <div className='mytasks-empty'>{tasks.length === 0 ? 'No tasks yet. Add one below.' : 'No tasks in this view.'}</div>}
       </div>
 
       <form className='mytasks-add-form nodrag nopan' onSubmit={submitTask} onPointerDown={stopFlow}>
