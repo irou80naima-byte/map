@@ -9,6 +9,7 @@ import Blog from './wireframes/Blog';
 import Portfolio from './wireframes/Portfolio';
 import Files from './wireframes/Files';
 import MyTasks from './wireframes/MyTasks';
+import CountdownTimer from './wireframes/CountdownTimer';
 
 // Commerce
 import Search from './wireframes/Search';
@@ -85,6 +86,7 @@ export const nodesTypes = {
   portfolio: { label: 'Portfolio', group: 'wireframe', subgroup: 'content', component: Portfolio },
   files: { label: 'Files', group: 'wireframe', subgroup: 'content', component: Files },
   myTasks: { label: 'My Tasks', group: 'wireframe', subgroup: 'content', component: MyTasks },
+  countdownTimer: { label: 'Countdown Timer', group: 'wireframe', subgroup: 'content', component: CountdownTimer },
   search: { label: 'Search', group: 'wireframe', subgroup: 'commerce', component: Search },
   products: { label: 'Product List', group: 'wireframe', subgroup: 'commerce', component: Products },
   product: { label: 'Product', group: 'wireframe', subgroup: 'commerce', component: Product },
