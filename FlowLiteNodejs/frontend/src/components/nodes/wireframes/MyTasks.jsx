@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useReactFlow } from '@xyflow/react';
+import { Handle, Position, useReactFlow } from '@xyflow/react';
 import { addTask, DEFAULT_TASKS, filterTasks, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic';
 import './MyTasks.css';
 
@@ -12,7 +12,7 @@ const FILTERS = [
 
 const stopFlow = (event) => event.stopPropagation();
 
-const MyTasks = ({ id, data = {} }) => {
+const MyTasks = ({ id, data = {}, selected }) => {
   const { updateNodeData } = useReactFlow();
   const [filter, setFilter] = useState('all');
   const [draft, setDraft] = useState('');
@@ -56,7 +56,9 @@ const MyTasks = ({ id, data = {} }) => {
   };
 
   return (
-    <section className='mytasks-node' aria-label='My Tasks board'>
+    <section className={`mytasks-node ${selected ? 'is-selected' : ''}`} aria-label='My Tasks board'>
+      <Handle type='target' position={Position.Left} className='mytasks-handle' />
+      <Handle type='source' position={Position.Right} className='mytasks-handle' />
       <header className='mytasks-header'>
         <div className='mytasks-toolbar'>
           <button type='button' className='mytasks-icon-button nodrag nopan' aria-label='Task board summary' aria-expanded={summaryOpen} onPointerDown={stopFlow} onClick={() => setSummaryOpen((open) => !open)}>
@@ -125,7 +127,6 @@ const MyTasks = ({ id, data = {} }) => {
         <input className='nodrag nopan' type='text' value={draft} onChange={(event) => setDraft(event.target.value)} placeholder='Add a new task...' aria-label='New task title' />
         {draft.trim() && <button type='submit' className='mytasks-add-submit'>Add</button>}
       </form>
-      <span className='mytasks-node-handle' aria-hidden='true' />
     </section>
   );
 };
