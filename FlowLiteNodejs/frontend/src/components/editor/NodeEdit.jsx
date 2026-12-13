@@ -19,7 +19,9 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
   const handleLabelChange = (event) => {
     const value = event.target.value;
     setLabel(value);
-    updateNode(node.id, { label: value });
+    updateNode(node.id, isUploadImage
+      ? { label: value, url: url || getUploadImageUrl(node.data) || DEFAULT_UPLOAD_IMAGE_URL }
+      : { label: value });
   };
 
   const handleUrlChange = (event) => {
@@ -34,11 +36,12 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
 
   useEffect(() => {
     if (node?.data) {
+      const legacyImageUrl = isUploadImage ? getUploadImageUrl({ label: node.data.label }) : '';
       setLabel(isUploadImage
-        ? getUploadImageUrl(node.data) || DEFAULT_UPLOAD_IMAGE_URL
+        ? (legacyImageUrl ? 'Upload Image' : node.data.label || 'Upload Image')
         : node.data.label || '');
       setSelectedColor(node.data.color || '');
-      setUrl(node.data.url || '');
+      setUrl(node.data.url || legacyImageUrl || (isUploadImage ? DEFAULT_UPLOAD_IMAGE_URL : ''));
     }
 
     if (nodesTypes[node?.type]) setNodeGroup(nodesTypes[node.type].group);
@@ -48,31 +51,16 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
     <div className='flex flex-col gap-4 p-4'>
       <div>
         <label htmlFor='node-label' className='mb-2 block text-sm font-medium text-gray-900'>Label</label>
-        {isUploadImage ? (
-          <>
-            <textarea
-              id='node-label'
-              rows={4}
-              value={label || ''}
-              onChange={handleLabelChange}
-              placeholder='https://example.com/image.jpg'
-              spellCheck={false}
-              className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-            />
-            <p className='mt-1 text-xs text-gray-500'>Paste a public image link here. The image preview updates automatically.</p>
-          </>
-        ) : (
-          <textarea
-            id='node-label'
-            rows={3}
-            value={label || ''}
-            onChange={handleLabelChange}
-            className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-          />
-        )}
+        <textarea
+          id='node-label'
+          rows={3}
+          value={label || ''}
+          onChange={handleLabelChange}
+          className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
+        />
       </div>
 
-      {nodeGroup === 'wireframe' && !isUploadImage && (
+      {nodeGroup === 'wireframe' && (
         <div>
           <label htmlFor='node-url' className='mb-2 block text-sm font-medium text-gray-900'>Url</label>
           <input
@@ -80,6 +68,7 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
             type='text'
             value={url || ''}
             onChange={handleUrlChange}
+            spellCheck={false}
             className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
           />
         </div>

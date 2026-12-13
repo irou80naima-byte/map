@@ -40,8 +40,10 @@ const useFlow = (flowId) => {
 
   const addNode = (type, position, data = {}) => {
     const id = nanoid(8);
-    const defaultLabel = type === 'uploadImage' ? DEFAULT_UPLOAD_IMAGE_URL : type.charAt(0).toUpperCase() + type.slice(1);
-    const newNode = { id, type, position: { x: position.x, y: position.y }, data: { label: defaultLabel, color: 'gray', ...data } };
+    const defaultLabel = type === 'uploadImage' ? 'Upload Image' : type.charAt(0).toUpperCase() + type.slice(1);
+    const initialData = { label: defaultLabel, color: 'gray', ...(type === 'uploadImage' ? { url: DEFAULT_UPLOAD_IMAGE_URL } : {}), ...data };
+    const dimensions = type === 'uploadImage' ? { style: { width: 360, height: 240 } } : {};
+    const newNode = { id, type, position: { x: position.x, y: position.y }, ...dimensions, data: initialData };
     setNodes((previousNodes) => {
       const updatedNodes = [...previousNodes, newNode];
       updateStorage({ nodes: updatedNodes });
