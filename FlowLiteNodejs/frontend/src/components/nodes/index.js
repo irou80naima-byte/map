@@ -8,6 +8,7 @@ import Contact from './wireframes/Contact';
 import Blog from './wireframes/Blog';
 import Portfolio from './wireframes/Portfolio';
 import Files from './wireframes/Files';
+import UploadImage from './wireframes/UploadImage';
 import MyTasks from './wireframes/MyTasks';
 import CountdownTimer from './wireframes/CountdownTimer';
 
@@ -85,6 +86,7 @@ export const nodesTypes = {
   contact: { label: 'Contact', group: 'wireframe', subgroup: 'content', component: Contact },
   portfolio: { label: 'Portfolio', group: 'wireframe', subgroup: 'content', component: Portfolio },
   files: { label: 'Files', group: 'wireframe', subgroup: 'content', component: Files },
+  uploadImage: { label: 'Upload Image', group: 'wireframe', subgroup: 'content', component: UploadImage },
   myTasks: { label: 'My Tasks', group: 'wireframe', subgroup: 'content', component: MyTasks },
   countdownTimer: { label: 'Countdown Timer', group: 'wireframe', subgroup: 'content', component: CountdownTimer },
   search: { label: 'Search', group: 'wireframe', subgroup: 'commerce', component: Search },

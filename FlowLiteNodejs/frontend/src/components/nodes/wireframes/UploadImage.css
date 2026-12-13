@@ -1,0 +1,189 @@
+.upload-image-node {
+  width: 360px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.upload-image-node.is-selected {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14), 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+
+.upload-image-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.upload-image-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dbeafe;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.upload-image-heading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.upload-image-heading strong {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.upload-image-heading span {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.upload-image-type {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.upload-image-frame {
+  display: grid;
+  height: 220px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+}
+
+.upload-image-link {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  cursor: zoom-in;
+}
+
+.upload-image-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.upload-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 18px;
+  text-align: center;
+}
+
+.upload-image-placeholder-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  color: #9ca3af;
+  font-size: 24px;
+}
+
+.upload-image-placeholder strong {
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.upload-image-placeholder span:last-child {
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+.upload-image-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding-top: 10px;
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.upload-image-footer-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.upload-image-open-hint {
+  margin-left: auto;
+  color: #2563eb;
+}
+
+.upload-image-handle {
+  width: 9px !important;
+  height: 9px !important;
+  border: 2px solid #fff !important;
+  background: #60a5fa !important;
+}
+
+.upload-image-node.is-preview {
+  width: 220px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.upload-image-node.is-preview .upload-image-header {
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.upload-image-node.is-preview .upload-image-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+.upload-image-node.is-preview .upload-image-heading strong {
+  font-size: 11px;
+}
+
+.upload-image-node.is-preview .upload-image-heading span,
+.upload-image-node.is-preview .upload-image-type,
+.upload-image-node.is-preview .upload-image-footer {
+  display: none;
+}
+
+.upload-image-node.is-preview .upload-image-frame {
+  height: 126px;
+  border-radius: 8px;
+}
