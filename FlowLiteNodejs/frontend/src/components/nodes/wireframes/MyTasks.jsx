@@ -73,8 +73,8 @@ const MyTasks = ({ id, data = {}, selected }) => {
       <Handle type='source' position={Position.Right} className='mytasks-handle' />
       <NodeResizeControl
         position='bottom-right'
-        minWidth={360}
-        minHeight={460}
+        minWidth={300}
+        minHeight={320}
         isVisible={selected}
         className='mytasks-resize-control'
       />
