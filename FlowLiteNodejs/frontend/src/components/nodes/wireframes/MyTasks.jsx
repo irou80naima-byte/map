@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Handle, Position, useReactFlow } from '@xyflow/react';
+import { Handle, NodeResizeControl, Position, useReactFlow } from '@xyflow/react';
 import { addTask, DEFAULT_TASKS, filterTasks, removeLegacyDemoTasks, removeTask, setTaskStatus, toggleTaskCompletion, toggleTaskFlag } from './taskLogic';
 import './MyTasks.css';
 
@@ -71,6 +71,13 @@ const MyTasks = ({ id, data = {}, selected }) => {
     <section className={`mytasks-node ${selected ? 'is-selected' : ''}`} aria-label='My Tasks board'>
       <Handle type='target' position={Position.Left} className='mytasks-handle' />
       <Handle type='source' position={Position.Right} className='mytasks-handle' />
+      <NodeResizeControl
+        position='bottom-right'
+        minWidth={360}
+        minHeight={460}
+        isVisible={selected}
+        className='mytasks-resize-control'
+      />
       <header className='mytasks-header'>
         <div className='mytasks-toolbar'>
           <button type='button' className='mytasks-icon-button nodrag nopan' aria-label='Task board summary' aria-expanded={summaryOpen} onPointerDown={stopFlow} onClick={() => setSummaryOpen((open) => !open)}>
