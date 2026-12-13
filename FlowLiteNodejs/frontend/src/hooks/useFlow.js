@@ -22,8 +22,14 @@ const useFlow = (flowId) => {
           return;
         }
         setFlow({ id: flowData.id, name: flowData.name, group: flowData.group, updatedAt: flowData.updatedAt });
-        setNodes(flowData.nodes);
-        setEdges(flowData.edges);
+        const restoredNodes = (flowData.nodes || []).map((node) => {
+          if (node.type !== 'countdownTimer') return node;
+          const width = node.style?.width ?? node.width ?? 440;
+          const height = node.style?.height ?? node.height ?? 520;
+          return { ...node, style: { ...node.style, width, height } };
+        });
+        setNodes(restoredNodes);
+        setEdges(flowData.edges || []);
       } catch (err) {
         setError(err);
       } finally {
@@ -42,7 +48,11 @@ const useFlow = (flowId) => {
     const id = nanoid(8);
     const defaultLabel = type === 'uploadImage' ? 'Upload Image' : type.charAt(0).toUpperCase() + type.slice(1);
     const initialData = { label: defaultLabel, color: 'gray', ...(type === 'uploadImage' ? { url: DEFAULT_UPLOAD_IMAGE_URL } : {}), ...data };
-    const dimensions = type === 'uploadImage' ? { style: { width: 360, height: 240 } } : {};
+    const dimensions = type === 'uploadImage'
+      ? { style: { width: 360, height: 240 } }
+      : type === 'countdownTimer'
+        ? { style: { width: 440, height: 520 } }
+        : {};
     const newNode = { id, type, position: { x: position.x, y: position.y }, ...dimensions, data: initialData };
     setNodes((previousNodes) => {
       const updatedNodes = [...previousNodes, newNode];
