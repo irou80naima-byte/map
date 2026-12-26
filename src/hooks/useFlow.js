@@ -3,6 +3,7 @@ import { useEdgesState, useNodesState, addEdge} from "@xyflow/react";
 import { apiGetFlow, apiUpdateFlow } from "../services/flowService";
 import { nanoid } from "nanoid";
 import useDebounce from "./useDebounce";
+import { DEFAULT_UPLOAD_IMAGE_URL } from "../components/nodes/wireframes/uploadImageConfig";
 
 const useFlow = (flowId) => {
 
@@ -35,7 +36,12 @@ const useFlow = (flowId) => {
           group: flowData.group, 
           updatedAt: flowData.updatedAt
         });
-        setNodes(flowData.nodes);
+        setNodes((flowData.nodes || []).map((node) => {
+          if (node.type !== 'uploadImage') return node;
+          const width = node.style?.width ?? node.width ?? node.measured?.width ?? 360;
+          const height = node.style?.height ?? node.height ?? node.measured?.height ?? 430;
+          return { ...node, style: { ...node.style, width, height } };
+        }));
         setEdges(flowData.edges);
       } catch (err) {
         setError(err);
@@ -54,9 +60,10 @@ const useFlow = (flowId) => {
 
   const addNode = (type, position, data = {}) => {
     const id = nanoid(8)
-    const label = type.charAt(0).toUpperCase() + type.slice(1)
+    const label = type === 'uploadImage' ? 'Upload Image' : type.charAt(0).toUpperCase() + type.slice(1)
+    const dimensions = type === 'uploadImage' ? {style: {width: 360, height: 430}} : {}
     // Default node
-    const newNode = {id: id, type: type, position: {x: position.x, y:position.y}, data: {label: label, color: "gray", ...data}}
+    const newNode = {id: id, type: type, position: {x: position.x, y:position.y}, ...dimensions, data: {label: label, color: "gray", ...(type === 'uploadImage' ? {url: DEFAULT_UPLOAD_IMAGE_URL} : {}), ...data}}
     setNodes(prev => {
       const updatedNodes = [...prev, newNode] 
       updateStorage({nodes: updatedNodes})

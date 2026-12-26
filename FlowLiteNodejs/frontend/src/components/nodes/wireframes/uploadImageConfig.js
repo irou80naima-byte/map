@@ -1,4 +1,4 @@
-export const DEFAULT_UPLOAD_IMAGE_URL = 'https://scontent.frba4-2.fna.fbcdn.net/v/t1.15752-9/958208719_1721392629639615_8200819138949933790_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=4aNxXI40M4EQ7kNvwEu1Vvw&_nc_oc=AdqET7PqlXR8B3QPg2uvADvSA-1WGRGYygRaFHJv_3SfnaKJbzQ-bfigr8kX8dsE3o8&_nc_zt=23&_nc_ht=scontent.frba4-2.fna&_nc_ss=7b7a8&oh=03_Q7cD7AEQX9uy-F7lP5MnY_WIq6lZTpH9Ir49RkywfQx6dTNNHQ&oe=6B4629CF';
+export const DEFAULT_UPLOAD_IMAGE_URL = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80';
 
 export function getUploadImageUrl(data = {}) {
   const candidates = [data.url, data.label];
@@ -13,3 +13,19 @@ export function getUploadImageUrl(data = {}) {
   }
   return '';
 }
+
+export function getUploadImageFitHeight(width, naturalWidth, naturalHeight) {
+  const safeWidth = Number(width) || 0;
+  const safeNaturalWidth = Number(naturalWidth) || 0;
+  const safeNaturalHeight = Number(naturalHeight) || 0;
+  if (!safeWidth || !safeNaturalWidth || !safeNaturalHeight) return 0;
+  return Math.round(safeWidth / (safeNaturalWidth / safeNaturalHeight));
+}
+
+export const UPLOAD_IMAGE_CARD_OPTIONS = [
+  { key: 'title', label: 'Title', type: 'text', placeholder: 'Sienna Brooks' },
+  { key: 'status', label: 'Status', type: 'text', placeholder: 'Connecting' },
+  { key: 'handle', label: 'User handle', type: 'text', placeholder: '@sienna32' },
+  { key: 'timeLabel', label: 'Time label', type: 'text', placeholder: '12m ago' },
+  { key: 'buttonLabel', label: 'Button label', type: 'text', placeholder: 'Add member' },
+];

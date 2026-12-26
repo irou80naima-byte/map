@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { LuTrash } from 'react-icons/lu';
 import { colors } from '../colors';
 import nodesTypes from '../nodes';
-import { DEFAULT_UPLOAD_IMAGE_URL, getUploadImageUrl } from '../nodes/wireframes/uploadImageConfig';
+import { DEFAULT_UPLOAD_IMAGE_URL, getUploadImageUrl, UPLOAD_IMAGE_CARD_OPTIONS } from '../nodes/wireframes/uploadImageConfig';
 
 const NodeEdit = ({ node, updateNode, deleteElements }) => {
   const [label, setLabel] = useState('');
@@ -27,7 +27,7 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
   const handleUrlChange = (event) => {
     const value = event.target.value;
     setUrl(value);
-    updateNode(node.id, { url: value });
+    updateNode(node.id, { url: value, ...(isUploadImage ? { imageError: false, imageErrorSrc: '', imgWidth: 0, imgHeight: 0 } : {}) });
   };
 
   const handleDeleteNode = () => {
@@ -71,6 +71,25 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
             spellCheck={false}
             className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
           />
+        </div>
+      )}
+
+      {isUploadImage && (
+        <div className='flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3'>
+          <p className='text-sm font-medium text-gray-900'>Card content</p>
+          {UPLOAD_IMAGE_CARD_OPTIONS.map((option) => (
+            <div key={option.key}>
+              <label htmlFor={`upload-image-${option.key}`} className='mb-1.5 block text-xs font-medium text-gray-700'>{option.label}</label>
+              <input
+                id={`upload-image-${option.key}`}
+                type='text'
+                value={node.data?.[option.key] || ''}
+                onChange={(event) => updateNode(node.id, { [option.key]: event.target.value })}
+                placeholder={option.placeholder}
+                className='block w-full rounded-lg border border-gray-300 bg-white p-2 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
+              />
+            </div>
+          ))}
         </div>
       )}
 

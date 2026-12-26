@@ -23,10 +23,17 @@ const useFlow = (flowId) => {
         }
         setFlow({ id: flowData.id, name: flowData.name, group: flowData.group, updatedAt: flowData.updatedAt });
         const restoredNodes = (flowData.nodes || []).map((node) => {
-          if (node.type !== 'countdownTimer') return node;
-          const width = node.style?.width ?? node.width ?? 440;
-          const height = node.style?.height ?? node.height ?? 520;
-          return { ...node, style: { ...node.style, width, height } };
+          if (node.type === 'countdownTimer') {
+            const width = node.style?.width ?? node.width ?? 440;
+            const height = node.style?.height ?? node.height ?? 520;
+            return { ...node, style: { ...node.style, width, height } };
+          }
+          if (node.type === 'uploadImage') {
+            const width = node.style?.width ?? node.width ?? node.measured?.width ?? 360;
+            const height = node.style?.height ?? node.height ?? node.measured?.height ?? 430;
+            return { ...node, style: { ...node.style, width, height } };
+          }
+          return node;
         });
         setNodes(restoredNodes);
         setEdges(flowData.edges || []);
@@ -49,7 +56,7 @@ const useFlow = (flowId) => {
     const defaultLabel = type === 'uploadImage' ? 'Upload Image' : type.charAt(0).toUpperCase() + type.slice(1);
     const initialData = { label: defaultLabel, color: 'gray', ...(type === 'uploadImage' ? { url: DEFAULT_UPLOAD_IMAGE_URL } : {}), ...data };
     const dimensions = type === 'uploadImage'
-      ? { style: { width: 360, height: 240 } }
+      ? { style: { width: 360, height: 430 } }
       : type === 'countdownTimer'
         ? { style: { width: 440, height: 520 } }
         : {};

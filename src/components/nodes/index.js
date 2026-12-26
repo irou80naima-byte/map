@@ -8,6 +8,7 @@ import Contact from "./wireframes/Contact"
 import Blog from "./wireframes/Blog"
 import Portfolio from "./wireframes/Portfolio"
 import Files from "./wireframes/Files"
+import UploadImage from "./wireframes/UploadImage"
 
 // Commerce
 import Search from "./wireframes/Search"
@@ -123,6 +124,12 @@ export const nodesTypes = {
     group: "wireframe",
     subgroup: "content",
     component: Files
+  },
+  uploadImage: {
+    label: "Upload Image",
+    group: "wireframe",
+    subgroup: "content",
+    component: UploadImage
   },
   search: {
     label: "Search",
