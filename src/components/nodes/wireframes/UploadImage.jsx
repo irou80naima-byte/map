@@ -6,12 +6,6 @@ import './UploadImage.css';
 
 const stopFlow = (event) => event.stopPropagation();
 
-const Sparkle = () => (
-  <svg className='upload-image-status-icon' viewBox='0 0 24 24' aria-hidden='true'>
-    <path d='M12 2l1.6 7.2L21 12l-7.4 2.8L12 22l-1.6-7.2L3 12l7.4-2.8z' />
-  </svg>
-);
-
 const UploadImage = ({ id, data = {}, selected }) => {
   const { setNodes } = useReactFlow();
   const cardRef = useRef(null);
@@ -24,8 +18,7 @@ const UploadImage = ({ id, data = {}, selected }) => {
   const naturalHeight = Number(data.imgHeight) || 0;
   const ratio = naturalWidth && naturalHeight ? naturalWidth / naturalHeight : 4 / 3;
 
-  const heading = data.title || (data.label && !/^https?:\/\//i.test(data.label) ? data.label : 'Upload Image');
-  const status = data.status || 'Connecting';
+  const heading = 'Upload Image';
 
   const handleImageLoad = (event) => {
     const img = event.currentTarget;
@@ -106,10 +99,6 @@ const UploadImage = ({ id, data = {}, selected }) => {
             </div>
           )}
 
-          <div className='upload-image-overlay'>
-            <div className='upload-image-title'>{heading}</div>
-            <div className='upload-image-status'><Sparkle /><span>{status}</span></div>
-          </div>
         </div>
 
         <div className='upload-image-footer'>
