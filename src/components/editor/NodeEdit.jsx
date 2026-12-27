@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import { LuTrash } from 'react-icons/lu'
 import { colors } from '../colors'
 import nodesTypes from '../nodes'
-import { DEFAULT_UPLOAD_IMAGE_URL, getUploadImageUrl, UPLOAD_IMAGE_CARD_OPTIONS } from '../nodes/wireframes/uploadImageConfig'
+import { DEFAULT_UPLOAD_IMAGE_URL, getUploadImageUrl } from '../nodes/wireframes/uploadImageConfig'
 
 const NodeEdit = ({node, updateNode, deleteElements}) => {
 
@@ -74,18 +74,6 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
         <input type="text" value={url} onChange={handleUrlChange} className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "  />
       </div>
       }
-
-      {node.type === 'uploadImage' && (
-      <div className='flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3'>
-        <p className='text-sm font-medium text-gray-900'>Card content</p>
-        {UPLOAD_IMAGE_CARD_OPTIONS.map((option) => (
-          <div key={option.key}>
-            <label className='block mb-1.5 text-xs font-medium text-gray-700'>{option.label}</label>
-            <input type='text' value={node.data?.[option.key] || ''} onChange={(e) => updateNode(node.id, {[option.key]: e.target.value})} placeholder={option.placeholder} className='bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2' />
-          </div>
-        ))}
-      </div>
-      )}
 
       {/* Color selection section*/}
       <div>

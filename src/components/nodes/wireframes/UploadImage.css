@@ -116,88 +116,10 @@
 .upload-image-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   min-height: 40px;
   padding: 0 4px;
-}
-
-.upload-image-user {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.upload-image-avatar {
-  position: relative;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  overflow: visible;
-  background: #e5e7eb;
-}
-
-.upload-image-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  user-select: none;
-}
-
-.upload-image-avatar-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  color: #9ca3af;
-}
-
-.upload-image-avatar-fallback svg {
-  width: 18px;
-  height: 18px;
-}
-
-.upload-image-online-dot {
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 11px;
-  height: 11px;
-  box-sizing: border-box;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #22c55e;
-}
-
-.upload-image-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-}
-
-.upload-image-meta strong {
-  font-size: clamp(11px, 3.4cqw, 15px);
-  font-weight: 500;
-  color: #111;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.upload-image-meta small {
-  font-size: clamp(9px, 2.8cqw, 12px);
-  font-weight: 400;
-  color: #9a9a9a;
-  white-space: nowrap;
 }
 
 .upload-image-button {
@@ -213,6 +135,14 @@
   font-size: clamp(11px, 3.4cqw, 15px);
   font-weight: 400;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.upload-image-button.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .upload-image-button-plus {

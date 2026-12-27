@@ -26,9 +26,6 @@ const UploadImage = ({ id, data = {}, selected }) => {
 
   const heading = data.title || (data.label && !/^https?:\/\//i.test(data.label) ? data.label : 'Upload Image');
   const status = data.status || 'Connecting';
-  const handle = data.handle || '@sienna32';
-  const timeLabel = data.timeLabel || '12m ago';
-  const buttonLabel = data.buttonLabel || 'Add member';
 
   const handleImageLoad = (event) => {
     const img = event.currentTarget;
@@ -116,29 +113,30 @@ const UploadImage = ({ id, data = {}, selected }) => {
         </div>
 
         <div className='upload-image-footer'>
-          <div className='upload-image-user'>
-            <span className='upload-image-avatar'>
-              {showImage ? (
-                <img src={src} alt='' draggable='false' onError={handleImageError} />
-              ) : (
-                <span className='upload-image-avatar-fallback'><LuImagePlus aria-hidden='true' /></span>
-              )}
-              <span className='upload-image-online-dot' aria-hidden='true' />
+          {showImage ? (
+            <a
+              className='upload-image-button nodrag nopan'
+              href={src}
+              target='_blank'
+              rel='noreferrer'
+              onPointerDown={stopFlow}
+              onClick={stopFlow}
+              aria-label='image'
+            >
+              <span className='upload-image-button-plus' aria-hidden='true'>+</span>
+              image
+            </a>
+          ) : (
+            <span
+              className='upload-image-button is-disabled'
+              role='img'
+              aria-label='image'
+              aria-disabled='true'
+            >
+              <span className='upload-image-button-plus' aria-hidden='true'>+</span>
+              image
             </span>
-            <span className='upload-image-meta'>
-              <strong>{handle}</strong>
-              <small>{timeLabel}</small>
-            </span>
-          </div>
-          <span
-            className='upload-image-button nodrag nopan'
-            onPointerDown={stopFlow}
-            role='img'
-            aria-label={buttonLabel}
-          >
-            <span className='upload-image-button-plus' aria-hidden='true'>+</span>
-            {buttonLabel}
-          </span>
+          )}
         </div>
       </div>
 

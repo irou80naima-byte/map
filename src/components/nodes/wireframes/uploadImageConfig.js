@@ -21,11 +21,3 @@ export function getUploadImageFitHeight(width, naturalWidth, naturalHeight) {
   if (!safeWidth || !safeNaturalWidth || !safeNaturalHeight) return 0;
   return Math.round(safeWidth / (safeNaturalWidth / safeNaturalHeight));
 }
-
-export const UPLOAD_IMAGE_CARD_OPTIONS = [
-  { key: 'title', label: 'Title', type: 'text', placeholder: 'Sienna Brooks' },
-  { key: 'status', label: 'Status', type: 'text', placeholder: 'Connecting' },
-  { key: 'handle', label: 'User handle', type: 'text', placeholder: '@sienna32' },
-  { key: 'timeLabel', label: 'Time label', type: 'text', placeholder: '12m ago' },
-  { key: 'buttonLabel', label: 'Button label', type: 'text', placeholder: 'Add member' },
-];
