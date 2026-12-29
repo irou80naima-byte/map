@@ -8,6 +8,7 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
 
   // Local state for holding node properties that can be edited
   const [label, setLabel] =useState("");
+  const [description, setDescription] = useState('');
   const [selectedColor, setSelectedColor] = useState("");
   const [url, setUrl] = useState("");
   const [nodeGroup, setNodeGroup] = useState(null);
@@ -42,6 +43,7 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
       const legacyImageUrl = isUploadImage ? getUploadImageUrl({label: node.data.label}) : '';
       setLabel(isUploadImage ? (legacyImageUrl ? 'Upload Image' : (node.data.label || 'Upload Image')) : node.data.label);
       setSelectedColor(node.data.color);
+      setDescription(node.data.description ?? '');
       setUrl(isUploadImage ? (node.data.url || legacyImageUrl || DEFAULT_UPLOAD_IMAGE_URL) : (node.data?.url || ''));
     }
 
@@ -65,6 +67,20 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
       <div>
         <label  className="block mb-2 text-sm font-medium text-gray-900 ">Label</label>
         <textarea type="text" rows={3} value={label} onChange={handleLabelChange} className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "  />
+      </div>
+
+      <div>
+        <label htmlFor="node-description" className="block mb-2 text-sm font-medium text-gray-900">Description</label>
+        <textarea
+          id="node-description"
+          rows={3}
+          value={description}
+          onChange={(event) => {
+            setDescription(event.target.value);
+            updateNode(node.id, {description: event.target.value});
+          }}
+          className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+        />
       </div>
 
       {/* If the node is a wireframe, display the URL input field */}

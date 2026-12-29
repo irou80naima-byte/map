@@ -6,6 +6,7 @@ import { DEFAULT_UPLOAD_IMAGE_URL, getUploadImageUrl } from '../nodes/wireframes
 
 const NodeEdit = ({ node, updateNode, deleteElements }) => {
   const [label, setLabel] = useState('');
+  const [description, setDescription] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [url, setUrl] = useState('');
   const [nodeGroup, setNodeGroup] = useState(null);
@@ -41,6 +42,7 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
         ? (legacyImageUrl ? 'Upload Image' : node.data.label || 'Upload Image')
         : node.data.label || '');
       setSelectedColor(node.data.color || '');
+      setDescription(node.data.description ?? '');
       setUrl(node.data.url || legacyImageUrl || (isUploadImage ? DEFAULT_UPLOAD_IMAGE_URL : ''));
     }
 
@@ -56,6 +58,20 @@ const NodeEdit = ({ node, updateNode, deleteElements }) => {
           rows={3}
           value={label || ''}
           onChange={handleLabelChange}
+          className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
+        />
+      </div>
+
+      <div>
+        <label htmlFor='node-description' className='mb-2 block text-sm font-medium text-gray-900'>Description</label>
+        <textarea
+          id='node-description'
+          rows={3}
+          value={description}
+          onChange={(event) => {
+            setDescription(event.target.value);
+            updateNode(node.id, { description: event.target.value });
+          }}
           className='block w-full rounded-lg border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500'
         />
       </div>
