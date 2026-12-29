@@ -25,12 +25,12 @@ const Package = () => {
             <li><p className="text-gray-900"><strong>Documentation (<code>Documentation/</code>)</strong>:</p>
             Documentation includes step-by-step installation instructions and a guide to understanding the basic usage of the app.</li>
               <li>
-                <p className='text-gray-900'><strong>Flow Lite App (<code>FlowLite/</code>)</strong>:</p>
-                The complete source code of the demo FlowLite app. This folder contains the full web app as shown in the demo link. Demo version use localStorage as a database.
+                <p className='text-gray-900'><strong>MapPlan App (<code>map/</code>)</strong>:</p>
+                The complete source code of the demo MapPlan app. This folder contains the full web app as shown in the demo link. Demo version use localStorage as a database.
               </li>
               <li>
-                <p className='text-gray-900'><strong>Flow Lite + Node.js (<code>FlowLiteNodejs/</code>)</strong>:</p>
-                The complete source code of the FlowLite app with node.js server as a backend and sqlite as a database.
+                <p className='text-gray-900'><strong>MapPlan + Node.js (<code>FlowLiteNodejs/</code>)</strong>:</p>
+                The complete source code of the MapPlan app with node.js server as a backend and sqlite as a database.
               </li>
             </ul>
           </div>

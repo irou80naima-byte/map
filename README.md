@@ -1,4 +1,4 @@
-# FlowLite - User Flow Builder
+# MapPlan - User Flow Builder
 
 <div align="center">
   <h3>Create beautiful user flows with ease</h3>
@@ -8,12 +8,12 @@
 ## 📸 Preview
 
 <div align="center">
-  <img src="public/screenshot.png" alt="FlowLite Preview" width="100%" style="border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);" />
+  <img src="public/screenshot.png" alt="MapPlan Preview" width="100%" style="border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);" />
 </div>
 
 ## 🌟 Overview
 
-FlowLite is a modern tool for creating user flows, wireframes, and interaction diagrams. Choose between two versions based on your needs:
+MapPlan is a modern tool for creating user flows, wireframes, and interaction diagrams. Choose between two versions based on your needs:
 
 ## 🚀 Available Versions
 

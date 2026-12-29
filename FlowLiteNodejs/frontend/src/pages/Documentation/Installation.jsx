@@ -16,7 +16,7 @@ const Installation = () => {
           <hr className='my-4' />
           <div className="mt-6">
             <p>
-            Follow these steps to set up the development environment for the FlowLite project. This guide will help you install all necessary dependencies.
+            Follow these steps to set up the development environment for the MapPlan project. This guide will help you install all necessary dependencies.
             </p>
             <h2 className='font-semibold text-xl my-2 text-slate-900'>
             Prerequisites
@@ -45,20 +45,20 @@ const Installation = () => {
             Vite.js 
             </h2>
             <p>
-            FlowLite is built using Vite.js (https://vitejs.dev/) a modern and lightning-fast build tool that improves the development experience. 
+            MapPlan is built using Vite.js (https://vitejs.dev/) a modern and lightning-fast build tool that improves the development experience. 
             Vite.js is chosen for its speed and efficiency, offering features like instant server start, fast hot module replacement (HMR), and optimized builds for production.
             </p>
           </div>
           <div className="mt-6">
             <h2 className='font-semibold text-xl my-2 text-slate-900'>
-            Setting Up the Project - FlowLite
+            Setting Up the Project - MapPlan
             </h2>
             <p>
-            Once you open FlowLite project you can open console, navigate to specific folder and install all dependencies:
+            Once you open MapPlan project you can open console, navigate to specific folder and install all dependencies:
             </p>  
             <pre className='my-6'>
                 <div className='p-4 bg-gray-800 text-white rounded-lg text-sm !whitespace-pre'>
-                  cd FlowLite/ {"\n"}
+                  cd map/ {"\n"}
                   npm install 
                 </div>
             </pre>
@@ -86,7 +86,7 @@ const Installation = () => {
               </div>
             </pre>
             <p className='bg-green-200 p-2 rounded text-sm'>
-            The FlowLite project don't require any backend services, so you can immediately open your browser and go to <span className='text-blue-600'>http://localhost:5173/</span> to start using the app.
+            The MapPlan project doesn't require any backend services, so you can immediately open your browser and go to <span className='text-blue-600'>http://localhost:5173/</span> to start using the app.
             </p>
             <p className='mt-2'>
               To build your app for production you can use a build option from Vite.js
@@ -104,10 +104,10 @@ const Installation = () => {
           </div>
           <div className="mt-6">
             <h2 className='font-semibold text-xl my-2 text-slate-900 flex gap-1'>
-              Setting Up the Project - FlowLite + Node.js
+              Setting Up the Project - MapPlan + Node.js
             </h2>
             <p>
-              Version of FlowLite + Node.js is build using two projects. So once you open <code>FlowLiteNodejs/</code> folder you will see two folders:
+              Version of MapPlan + Node.js is build using two projects. So once you open <code>FlowLiteNodejs/</code> folder you will see two folders:
              </p>
              <pre className='my-4'>
               <div className="p-4 bg-gray-800 text-white rounded-lg text-sm">

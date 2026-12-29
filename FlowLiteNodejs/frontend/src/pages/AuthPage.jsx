@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { LuCommand, LuEye, LuEyeOff } from 'react-icons/lu';
+import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { SiApple, SiGoogle } from 'react-icons/si';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from '../components/BrandLogo';
 import './AuthPage.css';
 
 const AuthPage = ({ mode = 'login' }) => {
@@ -41,7 +42,7 @@ const AuthPage = ({ mode = 'login' }) => {
         <div className="auth-form-wrap">
           <form className="auth-form" onSubmit={submit}>
             <div className="auth-heading">
-              <LuCommand className="auth-command-icon" aria-hidden="true" />
+              <div className="auth-brand"><BrandLogo /><span>MapPlan</span></div>
               <h1>{isRegister ? 'Create your account' : 'Welcome back'}</h1>
               <p>{isRegister ? 'Sign up to start creating your flows' : 'Sign in to your account to continue'}</p>
             </div>
@@ -91,7 +92,7 @@ const AuthPage = ({ mode = 'login' }) => {
         </div>
       </section>
 
-      <aside className="auth-art" aria-label="FlowLite welcome image">
+      <aside className="auth-art" aria-label="MapPlan welcome image">
         <div className="auth-art-image" />
         <div className="auth-art-scrim" />
         <div className="auth-testimonial">

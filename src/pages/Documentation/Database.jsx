@@ -16,10 +16,10 @@ const Database = () => {
           <hr className='my-4' />
           <div className="mt-6">
             <p className='text-xl'>
-            FlowLite offers two approaches for database integration
+            MapPlan offers two approaches for database integration
             </p>
             <ul className='my-4 list-disc ml-5 leading-7'>
-              <li><strong>Local Storage </strong> -  The demo version of FlowLite use the browser's local storage as a database</li>
+              <li><strong>Local Storage </strong> -  The demo version of MapPlan use the browser's local storage as a database</li>
               <li><strong>Node.js with SQLite</strong> - This version use a Node.js backend with an SQLite database for data storage and management. It offers a more scalable and flexible solution, enabling API-based interactions</li></ul>
             <p>
             All the logic for managing the existing state of a flow (nodes and edges) and groups is handled by custom hooks called <strong>useFlow</strong> and <strong>useGroups</strong>.
@@ -27,7 +27,7 @@ const Database = () => {
              This separation makes it easy to implement your own API for storing the data. 
              For example to get all flows in the service file there is a function apiGetFlows with standard try/catch block and api call inside:<br/> 
              <span className='font-mono bg-gray-100 p-0.5 px-2 text-xs rounded-lg'>await api.get('/flows');</span>
-              Where <strong>api</strong> method is an instance of axios. So at the end all you need to do is to change the url to your api. Full working example of this you can find in FlowLite + Node.js where Node.js server is used as an api backend.
+              Where <strong>api</strong> method is an instance of axios. So at the end all you need to do is to change the url to your api. Full working example of this you can find in MapPlan + Node.js where Node.js server is used as an api backend.
             </p>
             <br/>
             <p>

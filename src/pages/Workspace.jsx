@@ -1,9 +1,9 @@
 import {  NavLink, Outlet, useLocation } from 'react-router-dom'
 import useFlows from '../hooks/useFlows'
+import BrandLogo from '../components/BrandLogo'
 import Menu from '../components/workspace/Menu'
 import useGroups from '../hooks/useGroups'
 import { PiDatabase } from 'react-icons/pi'
-import { FiGitMerge } from 'react-icons/fi'
 import { CgFileDocument } from 'react-icons/cg'
 
 const Workspace = () => {
@@ -20,7 +20,7 @@ const Workspace = () => {
       {/* Demo info */}
       {!isDocumentationPage && 
         <div className='fixed right-6 top-6  text-xs font-normal bg-blue-50 border border-blue-400 p-3 rounded flex items-center gap-1 z-10'>
-          <PiDatabase /> Please note that the FlowLite demo app uses <strong>localStorage</strong> as a database.
+          <PiDatabase /> Please note that the MapPlan demo app uses <strong>localStorage</strong> as a database.
         </div>
       }
 
@@ -30,8 +30,8 @@ const Workspace = () => {
         <div className='p-6 pb-2'>
             <NavLink to={'/'}>
               <div className='flex items-center gap-2'>
-                <FiGitMerge />
-                <span className="font-bold">FlowLite</span>
+                <BrandLogo />
+                <span className="font-bold">MapPlan</span>
               </div>
             </NavLink>
         </div>

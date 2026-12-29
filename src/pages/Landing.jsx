@@ -19,7 +19,7 @@ const Landing = () => {
         {/* Title */}
         <div className='space-y-4 text-center'>
           <h1 className='text-4xl sm:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900'>
-            FlowLite
+            MapPlan
             <span className='block text-lg sm:text-xl mt-2 font-medium text-gray-600'>
               User Flow Builder
             </span>
