@@ -4,7 +4,6 @@ import BrandLogo from '../components/BrandLogo'
 import Menu from '../components/workspace/Menu'
 import useGroups from '../hooks/useGroups'
 import { PiDatabase } from 'react-icons/pi'
-import { CgFileDocument } from 'react-icons/cg'
 
 const Workspace = () => {
 
@@ -40,11 +39,6 @@ const Workspace = () => {
         <Menu groups={groups} addGroup={addGroup} changeColor={changeColor} deleteGroup={deleteGroup} clearGroupInFlows={clearGroupInFlows} />
 
         {/* Nav footer */}
-        <div className='px-6'>
-          <NavLink className="[&.active]:bg-gray-100 hover:bg-gray-100 px-2 py-1 rounded-md flex items-center gap-2 text-sm font-semibold" to={"documentation"} >
-            <CgFileDocument /> Documentation
-          </NavLink>
-        </div>
         <div className='p-6'>
           <div className="rounded-xl border bg-white">
               <div className="space-y-1.5 p-4">
