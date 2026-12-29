@@ -109,20 +109,6 @@
   font-weight: 300;
 }
 
-.upload-image-card.is-preview {
-  width: 260px;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-  padding: 12px;
-  border-radius: 28px;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
-}
-
-.upload-image-card.is-preview .upload-image-media {
-  aspect-ratio: var(--ui-ratio);
-}
-
 .upload-image-handle {
   width: 9px !important;
   height: 9px !important;

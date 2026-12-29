@@ -544,6 +544,16 @@ export const Hero3 = () => {
   )
 }
 
+export const UploadImageHero = () => {
+  return(
+    <div className='py-3 bg-gray-100 flex flex-col gap-1 items-center justify-center rounded'>
+      <LuImagePlus className='text-gray-400' size={16} />
+      <div className='h-1 bg-gray-300 w-8 rounded-sm'></div>
+      <div className='h-0.5 bg-gray-300 w-6 rounded-sm'></div>
+    </div>
+  )
+}
+
 export const Hero4 = () => {
   return(
     <>

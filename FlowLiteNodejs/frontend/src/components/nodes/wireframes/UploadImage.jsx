@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { Handle, NodeResizeControl, Position, useReactFlow } from '@xyflow/react';
 import { LuImagePlus } from 'react-icons/lu';
+import Browser from './Browser';
+import { Footer, UploadImageHero } from './sections';
 import { getUploadImageUrl } from './uploadImageConfig';
 import './UploadImage.css';
 
@@ -74,11 +76,21 @@ const UploadImage = ({ id, data = {}, selected }) => {
 
   const showImage = Boolean(src && !failed);
 
+  // The palette shows a wireframe thumbnail; the canvas node keeps its own card.
+  if (preview) {
+    return (
+      <Browser data={data}>
+        <UploadImageHero />
+        <Footer />
+      </Browser>
+    );
+  }
+
   return (
     <>
       <div
         ref={cardRef}
-        className={`upload-image-card${selected ? ' is-selected' : ''}${preview ? ' is-preview' : ''}`}
+        className={`upload-image-card${selected ? ' is-selected' : ''}`}
         style={{ '--ui-ratio': ratio }}
         aria-label={heading || 'Image'}
       >
