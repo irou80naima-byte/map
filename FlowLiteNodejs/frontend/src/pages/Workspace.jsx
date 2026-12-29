@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { FiGitMerge } from 'react-icons/fi';
 import { CgFileDocument, CgMenuLeft } from 'react-icons/cg';
 import { LuLogOut } from 'react-icons/lu';
 import useFlows from '../hooks/useFlows';
 import useGroups from '../hooks/useGroups';
+import BrandLogo from '../components/BrandLogo';
 import Menu from '../components/workspace/Menu';
 import { useAuth } from '../context/AuthContext';
 
@@ -42,8 +42,8 @@ const Workspace = () => {
         <aside id='workspace-sidebar' className='fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-gray-200 bg-[#fafafa]'>
           <div className='flex h-16 shrink-0 items-center px-4'>
             <NavLink to='/workspace/all' className='flex items-center gap-2 text-gray-900'>
-              <FiGitMerge className='text-lg' />
-              <span className='font-bold'>FlowLite</span>
+              <BrandLogo />
+              <span className='font-bold'>MapPlan</span>
             </NavLink>
           </div>
 

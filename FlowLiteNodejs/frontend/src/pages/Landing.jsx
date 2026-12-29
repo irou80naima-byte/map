@@ -10,7 +10,7 @@ const Landing = () => {
             <LuDatabase className='text-blue-600'/> <strong>Node.js</strong> backend
           </div>
           <div className='text-4xl font-bold bg-white'>
-              FlowLite - user flow builder
+              MapPlan - user flow builder
           </div>
           <div className='text-center'>
             Design and create interactive user flows.
