@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { CgFileDocument, CgMenuLeft } from 'react-icons/cg';
+import { CgMenuLeft } from 'react-icons/cg';
 import { LuLogOut } from 'react-icons/lu';
 import useFlows from '../hooks/useFlows';
 import useGroups from '../hooks/useGroups';
@@ -52,10 +52,6 @@ const Workspace = () => {
           </div>
 
           <div className='shrink-0 px-2 pb-2'>
-            <NavLink to='/workspace/documentation' className='flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100 [&.active]:bg-gray-100'>
-              <CgFileDocument className='text-base' /> Documentation
-            </NavLink>
-
             <div className='relative mt-1'>
               {accountMenuOpen && (
                 <div className='absolute bottom-full left-0 right-0 mb-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg'>

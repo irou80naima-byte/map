@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/components/nodes/wireframes/taskLogic.test.js src/components/nodes/wireframes/countdownTimerLogic.test.js src/brand.test.js",
+    "test": "node --test src/components/nodes/wireframes/taskLogic.test.js src/components/nodes/wireframes/countdownTimerLogic.test.js src/brand.test.js src/workspaceNavigation.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
