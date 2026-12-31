@@ -8,6 +8,7 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
 
   // Local state for holding node properties that can be edited
   const [label, setLabel] =useState("");
+  const [description, setDescription] =useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [url, setUrl] = useState("");
   const [nodeGroup, setNodeGroup] = useState(null);
@@ -21,6 +22,12 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
     const value = e.target.value;
     setLabel(value);
     updateNode(node.id, {label: value});
+  }
+
+  const handleDescriptionChange = (e) => {
+    const value = e.target.value;
+    setDescription(value);
+    updateNode(node.id, {description: value});
   }
 
   const handleUrlChange = (e) => {
@@ -41,6 +48,7 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
       const isUploadImage = node.type === 'uploadImage';
       const legacyImageUrl = isUploadImage ? getUploadImageUrl({label: node.data.label}) : '';
       setLabel(isUploadImage ? (legacyImageUrl ? 'Upload Image' : (node.data.label || 'Upload Image')) : node.data.label);
+      setDescription(node.data.description || '');
       setSelectedColor(node.data.color);
       setUrl(isUploadImage ? (node.data.url || legacyImageUrl || DEFAULT_UPLOAD_IMAGE_URL) : (node.data?.url || ''));
     }
@@ -65,6 +73,12 @@ const NodeEdit = ({node, updateNode, deleteElements}) => {
       <div>
         <label  className="block mb-2 text-sm font-medium text-gray-900 ">Label</label>
         <textarea type="text" rows={3} value={label} onChange={handleLabelChange} className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "  />
+      </div>
+
+      {/* Description */}
+      <div>
+        <label  className="block mb-2 text-sm font-medium text-gray-900 ">Description</label>
+        <textarea type="text" rows={3} value={description} onChange={handleDescriptionChange} placeholder="Add a description..." className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "  />
       </div>
 
       {/* If the node is a wireframe, display the URL input field */}

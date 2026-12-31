@@ -34,8 +34,13 @@ const Browser = ({children, data, selected}) => {
         {/* Label rendering at the top, positioned above the component */}
         <div className='absolute bottom-full left-1/2 -translate-x-1/2 w-44 text-center'>
           <div className='font-semibold text-[10px] whitespace-pre-wrap mb-1'>
-            {data.label} 
+            {data.label}
           </div>
+          {data.description && (
+            <div className='text-[10px] font-normal text-gray-500 whitespace-pre-wrap mb-1'>
+              {data.description}
+            </div>
+          )}
         </div>
 
         {/* Conditionally render URL at the bottom if provided  */}
